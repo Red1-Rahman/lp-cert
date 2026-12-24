@@ -22,7 +22,7 @@ model matches the real problem (see the failure demos).
     python/demos/       running example, three failure demos, random experiment
     python/tests/       34 pytest tests
     lean/Certs/         Lean 4 proofs (core Lean only, no Mathlib)
-    docs/               deep_research_prompt.md (generates literature_review.md), project_report.md (to write)
+    docs/               literature_review.md, project_report.md
 
 ## Run
 
