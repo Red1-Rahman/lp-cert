@@ -2,6 +2,7 @@
 
 Course project for CSE717 Mathematical Programming, Brac University.
 Author: Redwan Rahman, Student ID 1000065137.
+Repository: https://github.com/Red1-Rahman/lp-cert
 
 Core idea: an LP answer can be checked without redoing the search. A solver (untrusted)
 produces an answer together with a certificate; a small exact checker verifies it.
@@ -22,11 +23,13 @@ model matches the real problem (see the failure demos).
     python/demos/       running example, three failure demos, random experiment
     python/tests/       34 pytest tests
     lean/Certs/         Lean 4 proofs (core Lean only, no Mathlib)
-    docs/               literature_review.md, project_report.md
+    docs/               project_report.md, literature_review.md (25 sources), literature_review_sources.md (URLs),
+                        deep_research_prompt.md (prompt used to generate the review)
 
 ## Run
 
-    cd python
+    git clone https://github.com/Red1-Rahman/lp-cert.git
+    cd lp-cert/python
     pip install -r requirements.txt        # numpy, scipy, pytest (checkers need none of them)
     python -m pytest -q                    # 34 tests
     python -m demos.running_example        # tableau, dual, transportation, certificates
@@ -67,4 +70,4 @@ of LP duality in general. For general duality cite Dvorak and Kolmogorov (Lean 4
 ## Limits
 
 Small dense problems only; Bland's rule (slow but terminates); MODI has no anti-cycling rule beyond
-a 1000-iteration cap; the Python checker is trusted code (about 100 lines) and is not itself verified.
+a 1000-iteration cap; the Python checkers are the trusted code (292 lines: core, optimality, farkas, unbounded and the transportation checker) and are not themselves verified.
