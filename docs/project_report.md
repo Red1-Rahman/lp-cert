@@ -21,7 +21,7 @@ BRAC University
 
 ## Abstract
 
-A linear programming (LP) solver normally returns an answer and asks to be trusted. This project studies the alternative taught implicitly in the course syllabus: an answer can come with a certificate that a much smaller program, or a person, can check without repeating the search. A feasible primal and dual pair with equal objective values certifies optimality; Farkas multipliers certify infeasibility; an unbounded ray certifies unboundedness; and the u-v test of the transportation problem is the same dual certificate in a different notation. The report combines a structured literature survey with a small engineering artifact. The artifact contains exact-arithmetic checkers (292 trusted lines of Python), an exact two-phase simplex and a MODI transportation solver that emit certificates, and 23 Lean 4 theorems (201 lines, core Lean only) that machine-check each certificate type on fixed instances. In a seeded experiment on 500 random LPs (232 optimal, 136 infeasible, 132 unbounded) and 300 random transportation problems solved from two starting methods, every certificate passed exact verification. In one LP the default presolve of a floating-point reference solver returned the wrong status, which the exact certificate exposed. At 60 variables and 60 constraints, verifying a certificate was about 700 times faster than producing it with the exact solver. Three failure demonstrations show what certificates do not prove: floating-point answers, a model with a missing constraint, and integer optimality. The main contribution is a trust-boundary analysis that states what each verification layer proves and what it leaves unchecked. It is a synthesis and teaching artifact, not a new algorithm.
+A linear programming (LP) solver normally returns an answer and asks to be trusted. This project studies the alternative taught implicitly in the course syllabus: an answer can come with a certificate that a much smaller program, or a person, can check without repeating the search. A feasible primal and dual pair with equal objective values certifies optimality; Farkas multipliers certify infeasibility; an unbounded ray certifies unboundedness; and the u-v test of the transportation problem is the same dual certificate in a different notation. The report combines a structured literature survey with a small engineering artifact. The artifact contains exact-arithmetic checkers (292 trusted lines of Python), an exact two-phase simplex and a MODI transportation solver that emit certificates, and 23 Lean 4 theorems (201 lines, core Lean only) that machine-check each certificate type on fixed instances. In a seeded experiment on 500 random LPs (232 optimal, 136 infeasible, 132 unbounded) and 300 random transportation problems solved from two starting methods, every certificate passed exact verification. In one LP the default presolve of a floating-point reference solver returned the wrong status, which the exact certificate exposed. At 60 variables and 60 constraints, verifying a certificate was about 700 times faster than producing it with the exact solver. Three failure demonstrations show what certificates do not prove: floating-point answers, a model with a missing constraint, and integer optimality. The main contribution is a trust-boundary analysis that states what each verification layer proves and what it leaves unchecked. It is a synthesis and teaching artifact, not a new algorithm. All source files (code, tests, Lean proofs and documents) are available at https://github.com/Red1-Rahman/lp-cert.
 
 **Keywords:** linear programming, optimality certificate, LP duality, Farkas lemma, simplex tableau, transportation problem, certifying algorithms, exact arithmetic, Lean 4, verification of LLM-generated optimization models
 
@@ -32,6 +32,8 @@ A linear programming (LP) solver normally returns an answer and asks to be trust
 First of all, all praise to Almighty Allah for allowing me to complete this project.
 
 I am grateful to my course instructor, Prof. Muhammad Kaykobad, for the course that this work grew out of and for guidance on the choice of topic. I thank my family for their patience and support, and BRAC University for the resources that made this work possible.
+
+[Edit or extend as you wish. Mention any other person who helped.]
 
 ---
 
@@ -227,7 +229,7 @@ The author found no single short source that connects the three, but this search
 ## 1.5 Expected Outcome
 
 - A short survey-style synthesis with a trust-boundary matrix.
-- A reproducible, open artifact: Python package, test suite, demonstrations, and Lean files.
+- A reproducible, open artifact: Python package, test suite, demonstrations, and Lean files. All source files are available at https://github.com/Red1-Rahman/lp-cert.
 - Measured evidence from a seeded experiment.
 - A clear statement of limits, so that the results are not overclaimed.
 
@@ -248,6 +250,8 @@ The author found no single short source that connects the three, but this search
 ## 1.7 Report Organization
 
 Chapter 2 gives the mathematical background, the literature review, similar systems, related work and research gaps. Chapter 3 states the requirements and use cases. Chapter 4 describes the research methodology. Chapter 5 presents the design and architecture. Chapter 6 describes the implementation, including the schedule, API and Lean formalization. Chapter 7 describes the experimental setup, and Chapter 8 reports and discusses the results. Chapter 9 covers engineering standards and ethics. Chapter 10 concludes and suggests future work. Appendices contain a FAQ, reproduction steps, sample outputs and a file inventory.
+
+**Availability of source files.** The complete source files of this project (Python package, tests, demonstrations, Lean 4 proofs, the literature review and this report) are available at https://github.com/Red1-Rahman/lp-cert. Every result in Chapter 8 can be reproduced from that repository with the commands in Appendix B.
 
 ---
 
@@ -890,7 +894,7 @@ print(check_max_le_optimality(c, G, h, r.x, r.dual).report())   # trusted check
 ## 6.5 Code Organization
 
 ```text
-lp-certificates/
+lp-cert/                     (repository: https://github.com/Red1-Rahman/lp-cert)
 ├── README.md
 ├── docs/            deep_research_prompt.md, literature_review.md, project_report.md
 ├── python/
@@ -1318,7 +1322,8 @@ Not as it stands. It is a course-level synthesis with a small artifact. Possible
 **Listing B.1: Reproduction commands**
 
 ```bash
-cd python
+git clone https://github.com/Red1-Rahman/lp-cert.git
+cd lp-cert/python
 pip install -r requirements.txt
 python -m pytest -q                         # 34 tests
 python -m demos.running_example             # tableau, dual, transportation, certificates
@@ -1331,7 +1336,7 @@ cd ../lean
 lake build                                  # needs Lean 4.15.0 (elan reads lean-toolchain)
 ```
 
-Expected: 34 tests pass; the experiment prints 232 optimal, 136 infeasible, 132 unbounded for seed 717, zero invalid certificates, and the transportation counts in Table 8.2; `lake build` prints the axioms for the selected theorems.
+The repository is at https://github.com/Red1-Rahman/lp-cert. Expected: 34 tests pass; the experiment prints 232 optimal, 136 infeasible, 132 unbounded for seed 717, zero invalid certificates, and the transportation counts in Table 8.2; `lake build` prints the axioms for the selected theorems.
 
 ---
 
@@ -1365,6 +1370,8 @@ pivot 2: enter (0, 2) (reduced cost -2), leave (0, 0), theta=5, cost -> 640
 ---
 
 # Appendix D: Source File Inventory
+
+All files listed below are in the repository at https://github.com/Red1-Rahman/lp-cert.
 
 | File | Purpose |
 |---|---|
