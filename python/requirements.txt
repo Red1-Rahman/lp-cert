@@ -1,0 +1,5 @@
+# Only needed for the cross-checks against HiGHS and for the test-suite.
+# The certificate checkers themselves use the Python standard library only.
+numpy
+scipy
+pytest
