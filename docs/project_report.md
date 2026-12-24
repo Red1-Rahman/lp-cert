@@ -2,57 +2,20 @@
 
 **A survey and engineering study**
 
-by
+Student:
 
-**Redwan Rahman**
-**1000065137**
-
-A project report submitted to the Department of Computer Science and Engineering
-in partial fulfillment of the requirements of the course
-**CSE717: Mathematical Programming**
-for the degree of [M.Sc. / M.Engg.] in Computer Science and Engineering
-
+Redwan Rahman
+Masters of Science
 Department of Computer Science and Engineering
 BRAC University
 
-January 2027
-
-© 2027. Redwan Rahman
-All rights reserved.
-
----
-
-## Declaration
-
-It is hereby declared that
-
-1. The project report submitted is my own original work while completing the course at BRAC University.
-2. The report does not contain material previously published or written by a third party, except where this is appropriately cited through full and accurate referencing.
-3. The report does not contain material which has been accepted, or submitted, for any other degree or diploma at a university or other institution.
-4. I have acknowledged all main sources of help, including the use of an AI assistant (Claude, by Anthropic) for drafting code and text, as disclosed in Section 9.3.3. I ran, checked and take responsibility for all code, results and claims in this report.
-
-Student's Full Name and Signature:
-
-Redwan Rahman
-1000065137
-
----
-
-## Approval
-
-The project titled "Optimality Certificates in Linear Programming: From the Simplex Tableau to Exact Checkers and a Lean 4 Proof Check" submitted by
-
-1. Redwan Rahman (1000065137)
-
-of [Semester, Year] has been accepted as satisfactory in partial fulfillment of the requirements of the course CSE717: Mathematical Programming on [date].
 
 Course Instructor:
-(Member)
+
 Prof. Muhammad Kaykobad
 Department of Computer Science and Engineering
 BRAC University
 
-[Program Coordinator and Head of Department lines, only if the department requires them for course projects.]
 
 ---
 
@@ -69,8 +32,6 @@ A linear programming (LP) solver normally returns an answer and asks to be trust
 First of all, all praise to Almighty Allah for allowing me to complete this project.
 
 I am grateful to my course instructor, Prof. Muhammad Kaykobad, for the course that this work grew out of and for guidance on the choice of topic. I thank my family for their patience and support, and BRAC University for the resources that made this work possible.
-
-[Edit or extend as you wish. Mention any other person who helped.]
 
 ---
 
