@@ -119,7 +119,7 @@ I am grateful to my course instructor, Prof. Muhammad Kaykobad, for the course t
 - Figure 4.1: Research workflow
 - Figure 5.1: Baseline workflows
 - Figure 5.2: Proposed layered architecture
-- Figure 5.3: Package dependency structure
+- Figure 5.3: Module architecture and dependencies
 - Figure 5.4: Class diagram of the main data types
 - Figure 5.5: Sequence diagram of a verified solve
 - Figure 5.6: Data flow for the LP certificate pipeline
@@ -594,17 +594,71 @@ In (a) checking costs as much as solving. In (b) there is no checking. Both leav
  └────────────────────────────────────────────────────────────────────┘
 ```
 
-**Figure 5.3: Package dependency structure**
+**Figure 5.3: Module architecture and dependencies**
 
-```text
- core ◄── optimality        (checkers depend only on core)
- core ◄── farkas
- core ◄── unbounded
- core ◄── transport  (check_transport_optimal; solver functions are untrusted)
- core ◄── tableau    (producer)
- optimality, farkas, unbounded, transport, tableau ◄── randomlp (experiments; uses SciPy)
- randomlp ◄── demos, tests
+```mermaid
+flowchart TD
+
+instance(("LP or transportation<br/>instance"))
+
+subgraph producers["Untrusted producers"]
+  simplex["Exact two-phase simplex<br/>tableau.py"]
+  modi["Northwest corner, least cost, MODI<br/>transport.py"]
+end
+
+subgraph checkers["Trusted checkers (292 lines)"]
+  opt["Optimality checker<br/>optimality.py"]
+  farkas["Farkas checker<br/>farkas.py"]
+  unb["Unboundedness checker<br/>unbounded.py"]
+  uv["Transportation u-v checker<br/>transport.py"]
+  core["Exact arithmetic core<br/>core.py"]
+end
+
+subgraph formal["Independent formal layer"]
+  lean["Lean 4 proofs on fixed instances<br/>lean/Certs"]
+end
+
+exp["Seeded experiments<br/>randomlp.py"]
+ref{{"SciPy and HiGHS<br/>float reference solver"}}
+
+instance -->|"solve"| simplex
+instance -->|"solve"| modi
+simplex -->|"optimal pair"| opt
+simplex -->|"Farkas vector"| farkas
+simplex -->|"unbounded ray"| unb
+modi -->|"flow, u, v"| uv
+opt -->|"exact arithmetic"| core
+farkas -->|"exact arithmetic"| core
+unb -->|"exact arithmetic"| core
+uv -->|"exact arithmetic"| core
+exp -->|"generates, runs"| producers
+exp -->|"verifies"| checkers
+exp -.->|"compares status and value"| ref
+lean -.->|"same instances, independent proof"| checkers
+
+classDef input fill:#F0E442,stroke:#000000,stroke-width:1.5px,color:#000000
+classDef producer fill:#56B4E9,stroke:#000000,stroke-width:1.5px,color:#000000
+classDef checker fill:#E69F00,stroke:#000000,stroke-width:1.5px,color:#000000
+classDef shared fill:#009E73,stroke:#000000,stroke-width:1.5px,color:#000000
+classDef formal fill:#0072B2,stroke:#000000,stroke-width:1.5px,color:#FFFFFF
+classDef harness fill:#D55E00,stroke:#000000,stroke-width:1.5px,color:#000000
+classDef reference fill:#CC79A7,stroke:#000000,stroke-width:1.5px,color:#000000
+
+class instance input
+class simplex,modi producer
+class opt,farkas,unb,uv checker
+class core shared
+class lean formal
+class exp harness
+class ref reference
+
+style producers fill:none,stroke:#000000,stroke-width:1px,stroke-dasharray:5 4
+style checkers fill:none,stroke:#000000,stroke-width:1px,stroke-dasharray:5 4
+style formal fill:none,stroke:#000000,stroke-width:1px,stroke-dasharray:5 4
+linkStyle default stroke:#000000,stroke-width:1.2px
 ```
+
+*Colors follow the Okabe-Ito palette: yellow is the input, sky blue the untrusted producers, orange the trusted checkers, bluish green the shared exact-arithmetic core, blue the Lean proofs, vermillion the experiment harness and reddish purple the floating-point reference solver. Dashed arrows are checks outside the call chain. The producers also import `core.py` for exact numbers but are outside the trusted base, and `transport.py` contains both a producer and a checker.
 
 ### 5.3.2 Overall system architecture
 
